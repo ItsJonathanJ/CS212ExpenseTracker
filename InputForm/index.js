@@ -9,10 +9,13 @@ $('#logout-button').on('click', function () {
     window.location.href = '../';
 });
 
-function renderExpenses() {
+function renderExpenses(expenses) {
     const expenseList = $('#expense-list');
     expenseList.empty();
-    expenseManager.getAllExpenses().forEach(expense => {
+
+    // Render each expense as a card
+    expenses.forEach(expense => {
+        // Create a card element for each expense
         const card = $(`<div class="expense-card card shadow-sm mb-3" data-category="${expense.category}">
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-start gap-3">
@@ -30,28 +33,44 @@ function renderExpenses() {
                 </div>
             </div>
         </div>`);
+    
         card.data('expense', expense);
         expenseList.append(card);
     });
     // Update total expenses
     $('#total-expenses').text(currency.format(expenseManager.getTotalExpenses()));
 }
+// Refresh the expense list based on the selected category and search query
+function refreshExpenseList() {
+    const category = $('#category-filter').val();
+    const searchQuery = $('#expense-search').val().trim().toLowerCase();
+    const filteredExpenses = expenseManager.getAllExpenses().filter(expense => {
+        const matchesCategory = category === 'all' || expense.category === category;
+        const matchesSearch = expense.description.toLowerCase().includes(searchQuery);
+        return matchesCategory && matchesSearch;
+    });
+    renderExpenses(filteredExpenses);
+}
 
+// Handle form submission for adding a new expense
 $('#expense-form').on('submit', function (event) {
     event.preventDefault();
+    // Get values from the form fields
     const description = $('#description').val().trim();
     const amount = Number($('#amount').val());
     const date = $('#date').val();
     const category = $('#category').val();
 
+    // Validate the input fields
     if (!description || isNaN(amount) || !date || !category) {
         alert('Please fill in all fields correctly.');
         return;
     }
 
+    // Create a new Expense object and add it to the expense manager
     const expense = new Expense(description, amount, date, category);
     expenseManager.addExpense(expense);
-    renderExpenses(expenseManager.getAllExpenses());
+    refreshExpenseList();
     this.reset();
 });
 
@@ -70,14 +89,17 @@ $("#expense-list").on("click", ".edit-expense-btn", function () {
         // Get all text, and remove anything that is not 0-9, ., or -. Then convert string to number
         Number(selectedExpense.find(".expense-amount").text().replace(/[^0-9.-]/g, "")) 
     );
+    // Get the date from the time
     $("#edit-date-date").val(selectedExpense.find("time").attr("datetime"));
     $("#edit-category-category").val(selectedExpense.attr("data-category"));
     $("#edit-message").text("");
 
+    // Show the modal and set focus to the first input field
     $("#edit-modal").show().removeAttr("aria-hidden").attr("aria-modal", "true");
     $("#edit-expense-name").trigger("focus");
 });
 
+// Function to close the edit modal and return focus to the edit button
 function closeEditModal() {
     $("#edit-modal").hide().removeAttr("aria-modal");
     if (editButton) editButton.focus();
@@ -95,11 +117,13 @@ $("#edit-modal").on("click", function(event) {
 // Update the expense when the user submits the form in the modal
 $("#edit-modal").on("submit", function (event) {
     event.preventDefault();
+    // Get the updated values from the form fields
     const description = $("#edit-expense-name").val().trim();
     const amount = Number($("#edit-amount-amount").val());
     const date = $("#edit-date-date").val();
     const category = $("#edit-category-category").val();
 
+    // Validate the input fields
     if (!description || isNaN(amount) || !date || !category) {
         $("#edit-message").text("Please fill in all fields correctly.");
         return;
@@ -109,7 +133,7 @@ $("#edit-modal").on("submit", function (event) {
     const originalExpense = selectedExpense.data('expense');
     expenseManager.removeExpense(originalExpense);
     expenseManager.addExpense(updatedExpense);
-    renderExpenses(expenseManager.getAllExpenses());
+    refreshExpenseList();
     closeEditModal();
 });
 // Delete the expense when the user clicks the delete button in the modal
@@ -117,12 +141,19 @@ $("#edit-modal #delete-expense-btn").on("click", function () {
     const originalExpense = selectedExpense.data('expense');
 
     expenseManager.removeExpense(originalExpense);
-    renderExpenses(expenseManager.getAllExpenses());
+    refreshExpenseList();
     closeEditModal();
 });
 
 // Initial render of expenses when the page loads
-$(function () {
-    // Add some sample expenses for testing
-    renderExpenses();
+$(refreshExpenseList);
+
+// Update displayed expenses when the category filter changes
+$('#category-filter').on('change', refreshExpenseList);
+
+$('#expense-search').on('input', refreshExpenseList);
+
+$('#expense-search-form').on('submit', function (event) {
+    event.preventDefault();
+    refreshExpenseList();
 });
