@@ -70,7 +70,47 @@
                 <p id="empty-message" class="text-secondary mb-0" hidden>No expenses for this time period yet.</p>
             </div>
         </section>
-
+        
+        <section class="card category-section mb-4" aria-labelledby="budget-heading">
+            <div class="card-body">
+                <h2 id="budget-heading">Monthly budgets</h2>
+                <div id="budget-alerts" role="status"></div>
+        
+                <form id="budget-form" class="row g-2 mb-2">
+                    <div class="col-sm">
+                        <select name="category" class="form-select" aria-label="Category" required>
+                            <option value="">Select a category</option>
+                            <option value="food">Food</option>
+                            <option value="transportation">Transportation</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="utilities">Utilities</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="col-sm">
+                        <input type="number" name="limit" class="form-control" min="0.01" step="0.01"
+                               placeholder="Monthly limit ($)" aria-label="Monthly limit" required>
+                    </div>
+                    <div class="col-sm-auto">
+                        <button type="submit" class="btn btn-success w-100">Save limit</button>
+                    </div>
+                </form>
+                <p id="budget-message" class="text-danger" role="alert"></p>
+        
+                <div id="budget-list" class="budget-grid"></div>
+        
+                <h2 class="h4 mt-4">This month vs. last month</h2>
+                <div class="table-responsive">
+                    <table class="table comparison-table mb-0">
+                        <thead>
+                            <tr><th>Category</th><th>This month</th><th>Last month</th><th>Difference</th></tr>
+                        </thead>
+                        <tbody id="comparison-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        
         <section aria-labelledby="grouped-heading">
             <h2 id="grouped-heading" class="h4 mb-3">Expenses by category</h2>
             <div id="category-groups">
