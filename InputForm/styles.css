@@ -14,15 +14,20 @@ body {
 
 .expense-card {
   border: 1px solid #e5e7eb;
-  border-left: 4px solid #198754;
+  border-left: 5px solid var(--expense-category-color, var(--bs-secondary));
   border-radius: 12px;
   background-color: #fff;
 }
 
+.expense-card[data-category="food"] { --expense-category-color: var(--bs-success); }
+.expense-card[data-category="transportation"] { --expense-category-color: var(--bs-primary); }
+.expense-card[data-category="entertainment"] { --expense-category-color: var(--bs-warning); }
+.expense-card[data-category="utilities"] { --expense-category-color: var(--bs-info); }
+.expense-card[data-category="other"] { --expense-category-color: var(--bs-secondary); }
 
 .expense-card .card-body { padding: 1.25rem; }
 
-.expense-card .card-title {
+.expense-card .expense-title {
   color: #263238;
   overflow-wrap: anywhere;
 }

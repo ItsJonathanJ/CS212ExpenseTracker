@@ -69,7 +69,7 @@ function renderExpenses() {
                     '<div class="d-flex justify-content-between align-items-start gap-3">' +
                         "<div>" +
                             '<h3 class="expense-title h5 mb-2">' + escapeHtml(expense.description) + "</h3>" +
-                            '<span class="badge rounded-pill text-bg-success">' + escapeHtml(capitalize(expense.category)) + "</span>" +
+                            '<span class="badge rounded-pill text-bg-success mt-1">' + escapeHtml(capitalize(expense.category)) + "</span>" +
                         "</div>" +
                         '<span class="expense-amount fs-5 fw-bold text-nowrap">' + currency.format(expense.amount) + "</span>" +
                     "</div>" +

@@ -18,19 +18,32 @@ function renderExpenses(expenses) {
     const expenseList = $('#expense-list');
     expenseList.empty();
 
+
+    const categoryColor = new Map([
+        ['food', 'text-bg-success'],
+        ['transportation', 'text-bg-primary'],
+        ['entertainment', 'text-bg-warning'],
+        ['utilities', 'text-bg-info'],
+        ['other', 'text-bg-secondary']
+    ]);
+
+    if (expenses.length === 0) {
+        expenseList.append('<p class="text-body-secondary">No expenses logged yet.</p>');
+        return;
+    }
     // Render each expense as a card
     expenses.forEach(expense => {
         // Create a card element for each expense
         const card = $(`<div class="expense-card card shadow-sm mb-3" data-category="${expense.category}">
             <div class="card-body">
-                <div class="d-flex justify-content-between align-items-start gap-3">
+                <div class="d-flex justify-content-between align-items-start gap-1">
                     <div>
-                        <h4 class="expense-title h5 mb-2">${expense.description}</h4>
-                        <span class="badge rounded-pill text-bg-success">${expense.category.charAt(0).toUpperCase() + expense.category.slice(1)}</span>
+                        <h4 class="expense-title h5 mb-1">${expense.description}</h4>
+                        <span class="badge rounded-pill ${categoryColor.get(expense.category)} mt-1">${expense.category.charAt(0).toUpperCase() + expense.category.slice(1)}</span>
                     </div>
                     <span class="expense-amount fs-5 fw-bold text-nowrap">${currency.format(expense.amount)}</span>
                 </div>
-                <div class="d-flex justify-content-between align-items-center gap-3 mt-3 pt-3 border-top">
+                <div class="d-flex justify-content-between align-items-center gap-3 mt-2 border-top">
                     <time class="small text-body-secondary" datetime="${expense.date}">
                         ${dates.format(new Date(`${expense.date}T12:00:00`))}
                     </time>
@@ -136,8 +149,7 @@ $("#edit-modal").on("submit", function (event) {
 
     const updatedExpense = new Expense(description, amount, date, category);
     const originalExpense = selectedExpense.data('expense');
-    expenseManager.removeExpense(originalExpense);
-    expenseManager.addExpense(updatedExpense);
+    expenseManager.updateExpense(originalExpense, updatedExpense);
     refreshExpenseList();
     closeEditModal();
 });

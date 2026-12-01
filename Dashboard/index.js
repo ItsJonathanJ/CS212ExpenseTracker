@@ -132,6 +132,7 @@ function startPage() {
         totals.forEach(category => {
             const row = document.createElement("div");
             row.className = "category-row";
+            row.setAttribute("data-category", category.name);
 
             const name = document.createElement("span");
             name.className = "category-name";
@@ -193,6 +194,7 @@ function startPage() {
 
             const card = document.createElement("div");
             card.className = "category-group card mb-3";
+            card.dataset.category = category;
 
             const header = document.createElement("div");
             header.className = "card-header fw-semibold";

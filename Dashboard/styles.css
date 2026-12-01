@@ -99,10 +99,16 @@ body {
 /* From main: grouped expense cards */
 .category-group {
     border: 1px solid #e5e7eb;
-    border-left: 4px solid #198754;
+    border-left: 4px solid var(--expense-category-color, var(--bs-secondary));
     border-radius: 12px;
     overflow: hidden;
 }
+
+.category-group[data-category="food"] { --expense-category-color: var(--bs-success); }
+.category-group[data-category="transportation"] { --expense-category-color: var(--bs-primary); }
+.category-group[data-category="entertainment"] { --expense-category-color: var(--bs-warning); }
+.category-group[data-category="utilities"] { --expense-category-color: var(--bs-info); }
+.category-group[data-category="other"] { --expense-category-color: var(--bs-secondary); }
 
 .category-group .list-group-item {
     overflow-wrap: anywhere;
