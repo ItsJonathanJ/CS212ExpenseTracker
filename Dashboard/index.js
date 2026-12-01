@@ -237,6 +237,47 @@ function startPage() {
         window.location.href = "../";
     });
 
+    // Turn text into a safe CSV value. Quotes and commas are handled by wrapping
+    // the value in quotes and doubling any quotes already in the text.
+    function makeCsvValue(value) {
+        return `"${String(value).replace(/"/g, '""')}"`;
+    }
+
+    // Download only the logged-in user's saved expenses as a CSV file.
+    document.querySelector("#export-csv-button").addEventListener("click", function() {
+        expenseManager.refresh();
+        const exportExpenses = expenseManager.getAllExpenses();
+
+        const rows = [
+            ["Amount", "Category", "Date", "Notes"]
+        ];
+
+        exportExpenses.forEach(function(expense) {
+            rows.push([
+                expense.amount.toFixed(2),
+                expense.category,
+                expense.date,
+                expense.description
+            ]);
+        });
+
+        const csvText = rows.map(function(row) {
+            return row.map(makeCsvValue).join(",");
+        }).join("\r\n");
+
+        const blob = new Blob([csvText], {
+            type: "text/csv;charset=utf-8"
+        });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "expense-report.csv";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+    });
+
     document.querySelectorAll("[data-range]").forEach(button => {
         button.addEventListener("click", function() {
             document.querySelectorAll("[data-range]").forEach(filterButton => {
