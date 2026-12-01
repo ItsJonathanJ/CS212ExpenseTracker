@@ -4,7 +4,7 @@
 //   2. an activity log of every expense that was created, edited or deleted
 
 import { Expense, expenseManager } from "../expense.js";
-import { logOut } from "../auth.js";
+import { getCurrentUser, logOut } from "../auth.js";
 
 // These turn numbers and dates into nice text, like $54.75 and November 14, 2026.
 const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
@@ -134,6 +134,10 @@ function render() {
 
 // Run once when the page has finished loading.
 $(function () {
+    const currentUser = getCurrentUser();
+    if (currentUser) {
+        $("#welcome-message").text(`Hi, ${currentUser.name}`).prop("hidden", false);
+    }
     render();
 });
 

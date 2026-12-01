@@ -1,8 +1,13 @@
 import { Expense, expenseManager } from '../expense.js';
-import { logOut } from '../auth.js';
+import { getCurrentUser, logOut } from '../auth.js';
 
 const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 const dates = new Intl.DateTimeFormat('en-US', { dateStyle: 'long' });
+
+const currentUser = getCurrentUser();
+if (currentUser) {
+    $('#welcome-message').text(`Hi, ${currentUser.name}`).prop('hidden', false);
+}
 
 $('#logout-button').on('click', function () {
     logOut();

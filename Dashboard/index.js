@@ -28,8 +28,9 @@ function startPage() {
         return;
     }
 
-    document.querySelector("#welcome-message").textContent =
-        `Hi, ${currentUser.name}`;
+    const welcomeMessage = document.querySelector("#welcome-message");
+    welcomeMessage.textContent = `Hi, ${currentUser.name}`;
+    welcomeMessage.hidden = false;
 
     const expenses = expenseManager.getAllExpenses();
 

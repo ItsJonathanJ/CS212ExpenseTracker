@@ -12,17 +12,18 @@
 </head>
 <body>
     <main class="container py-4">
-        <header class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <header class="text-body d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
             <div>
                 <p class="mb-1">Expense Tracker</p>
-                <h1 class="mb-0">Spending Summary</h1>
+                <h1 class="fs-2 mb-0">Spending Summary</h1>
             </div>
-            <div class="d-flex flex-wrap align-items-center gap-2">
-                <span id="welcome-message" class="text-secondary me-2"></span>
+            <nav class="d-flex flex-wrap align-items-center gap-2" aria-label="Main navigation">
+                <span id="welcome-message" class="text-secondary me-2" hidden></span>
+                <a class="btn btn-primary btn-sm" href="../Dashboard/" aria-current="page">Spending Summary</a>
                 <a class="btn btn-outline-primary btn-sm" href="../InputForm/">Expenses</a>
                 <a class="btn btn-outline-primary btn-sm" href="../ExpenseHistory/">History</a>
                 <button type="button" id="logout-button" class="btn btn-outline-secondary btn-sm">Log Out</button>
-            </div>
+            </nav>
         </header>
 
         <section>

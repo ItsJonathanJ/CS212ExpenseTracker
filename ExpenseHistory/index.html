@@ -11,15 +11,20 @@
     <script src="index.js" type="module"></script>
 </head>
 <body>
-    <main class="container pb-5">
-        <div class="d-flex justify-content-between align-items-center my-4">
-            <h1 class="mb-0">Expense History</h1>
+    <main class="container pt-4 pb-5">
+        <header class="text-body d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
             <div>
-                <a class="btn btn-outline-primary btn-sm" href="../Dashboard/">Summary</a>
-                <a class="btn btn-outline-primary btn-sm" href="../InputForm/">Expenses</a>
-                <button type="button" id="logout-button" class="btn btn-outline-secondary btn-sm">Log Out</button>
+                <p class="mb-1">Expense Tracker</p>
+                <h1 class="fs-2 mb-0">History</h1>
             </div>
-        </div>
+            <nav class="d-flex flex-wrap align-items-center gap-2" aria-label="Main navigation">
+                <span id="welcome-message" class="text-secondary me-2" hidden></span>
+                <a class="btn btn-outline-primary btn-sm" href="../Dashboard/">Spending Summary</a>
+                <a class="btn btn-outline-primary btn-sm" href="../InputForm/">Expenses</a>
+                <a class="btn btn-primary btn-sm" href="../ExpenseHistory/" aria-current="page">History</a>
+                <button type="button" id="logout-button" class="btn btn-outline-secondary btn-sm">Log Out</button>
+            </nav>
+        </header>
 
         <section class="mb-5" aria-labelledby="current-heading">
             <h2 id="current-heading" class="h4 mb-3">Logged expenses</h2>
