@@ -119,3 +119,30 @@ body {
         grid-row: 2;
     }
 }
+
+
+.budget-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+}
+
+.budget-card {
+    --status-color: #198754;
+    padding: 1rem;
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid var(--status-color);
+    border-radius: 12px;
+}
+
+.budget-card.reached { --status-color: #b7791f; }
+.budget-card.over { --status-color: #dc3545; }
+
+.budget-card progress {
+    width: 100%;
+    accent-color: var(--status-color);
+}
+
+.comparison-table { font-variant-numeric: tabular-nums; }
+.comparison-table .spent-more { color: #b02a37; }
+.comparison-table .spent-less { color: #146c43; }
