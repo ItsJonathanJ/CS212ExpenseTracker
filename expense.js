@@ -10,7 +10,7 @@ import { getCurrentUser } from "./auth.js";
 // The start of the key we save under. The user's id is added to the end of it.
 const STORAGE_KEY_PREFIX = "expenseTracker.v1.";
 
-const EXPENSE_CATEGORIES = [
+export const EXPENSE_CATEGORIES = [
     "food",
     "transportation",
     "entertainment",
