@@ -32,7 +32,8 @@ function startPage() {
     welcomeMessage.textContent = `Hi, ${currentUser.name}`;
     welcomeMessage.hidden = false;
 
-    const expenses = expenseManager.getAllExpenses();
+    let expenses = expenseManager.getAllExpenses();
+    let activeRange = "all";
 
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -96,6 +97,7 @@ function startPage() {
     }
 
     function showCategories(range) {
+        activeRange = range;
         const startDate = getRangeStart(range);
         const filteredExpenses = getExpensesForPeriod(startDate);
 
@@ -293,6 +295,17 @@ function startPage() {
             showCategories(button.dataset.range);
         });
     });
+
+    function refreshDashboard() {
+        expenseManager.refresh();
+        expenses = expenseManager.getAllExpenses();
+        showPeriodTotals();
+        showCategories(activeRange);
+        showGroupedExpenses();
+    }
+
+    window.addEventListener("storage", refreshDashboard);
+    window.addEventListener("pageshow", refreshDashboard);
 
     showPeriodTotals();
     showCategories("all");
