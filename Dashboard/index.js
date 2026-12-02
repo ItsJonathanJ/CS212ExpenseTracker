@@ -81,6 +81,7 @@ function startPage() {
         other: "#6c757d"
     };
 
+    // Canvas sizes can change on small screens, so we set the size again before drawing.
     function prepareCanvas(canvas) {
         const width = canvas.clientWidth;
         const height = canvas.clientHeight;
@@ -116,6 +117,7 @@ function startPage() {
         const centerX = drawing.width / 2;
         const centerY = drawing.height / 2;
         const radius = Math.min(centerX, centerY) - 20;
+        // Start at the top and add one slice for each category.
         let startAngle = -Math.PI / 2;
 
         categoryTotals.forEach(category => {
@@ -153,6 +155,7 @@ function startPage() {
         const today = new Date();
         today.setHours(0, 0, 0, 0);
 
+        // Build the last six month names and total each month from saved expenses.
         for (let offset = 5; offset >= 0; offset--) {
             const monthDate = new Date(today.getFullYear(), today.getMonth() - offset, 1);
             const key = `${monthDate.getFullYear()}-${String(monthDate.getMonth() + 1).padStart(2, "0")}`;
@@ -226,6 +229,7 @@ function startPage() {
     }
 
     function showPeriodTotals() {
+        // Each card compares saved expense dates with the start of the week, month, or year.
         const pastExpenses = getExpensesUpToToday();
 
         document.querySelector("#week-total").textContent =
@@ -450,6 +454,7 @@ function startPage() {
     });
 
     function refreshDashboard() {
+        // Reload localStorage in case another page or tab changed an expense.
         expenseManager.refresh();
         expenses = expenseManager.getAllExpenses();
         showPeriodTotals();

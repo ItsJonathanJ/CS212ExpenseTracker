@@ -169,6 +169,18 @@ body {
         grid-column: 1 / -1;
         grid-row: 2;
     }
+
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-card canvas {
+        height: 200px;
+    }
+
+    .quick-filters .btn {
+        flex: 1 1 45%;
+    }
 }
 
 

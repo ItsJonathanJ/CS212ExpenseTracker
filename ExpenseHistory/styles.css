@@ -38,3 +38,14 @@ body {
 #activity-log .list-group-item {
   overflow-wrap: anywhere;
 }
+
+@media (max-width: 575px) {
+  .expense-card .card-body {
+    padding: 1rem;
+  }
+
+  #activity-log .list-group-item,
+  #expense-history-list .d-flex {
+    flex-wrap: wrap;
+  }
+}

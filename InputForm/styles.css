@@ -61,10 +61,11 @@ body {
 /* Modal Content Box */
 .modal-content {
   background-color: #fefefe;
-  margin: 15% auto; /* 15% from the top and centered */
+  margin: 15% auto;
   padding: 20px;
   border: 1px solid #888;
-  width: 80%; /* Could be more or less, depending on screen size */
+  width: min(80%, 600px);
+  box-sizing: border-box;
 }
 
 /* The Close Button */
@@ -83,4 +84,27 @@ body {
   color: black;
   text-decoration: none;
   cursor: pointer;
+}
+
+@media (max-width: 575px) {
+  .modal-content {
+    margin: 8% auto;
+    width: calc(100% - 24px);
+  }
+
+  .expense-card .card-body {
+    padding: 1rem;
+  }
+
+  .expense-card .d-flex {
+    flex-wrap: wrap;
+  }
+
+  #expense-search-form .input-group {
+    flex-wrap: nowrap;
+  }
+
+  #expense-list {
+    overflow-wrap: anywhere;
+  }
 }
