@@ -2,8 +2,10 @@
 // Spending limits and monthly math. It lives next to expense.js so that
 // both the Dashboard and the expense form page can use it.
 
-import { expenseManager, EXPENSE_CATEGORIES } from "./expense.js";
+imprt { expenseManager } from "./expense.js";
 import { getCurrentUser } from "./auth.js";
+
+const EXPENSE_CATEGORIES = ["food", "transportation", "entertainment", "utilities", "other"];
 
 const BUDGET_KEY_PREFIX = "expenseTracker.budgets.v1.";
 
