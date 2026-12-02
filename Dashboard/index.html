@@ -73,6 +73,23 @@
                 <p id="empty-message" class="text-secondary mb-0" hidden>No expenses for this time period yet.</p>
             </div>
         </section>
+
+        <section class="card chart-section mb-4">
+            <div class="card-body">
+                <h2 class="mb-3">Spending visuals</h2>
+                <div class="chart-grid">
+                    <div class="chart-card">
+                        <h3 class="h5">By category</h3>
+                        <canvas id="category-pie" aria-label="Pie chart of spending by category"></canvas>
+                        <div id="category-legend" class="chart-legend"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h3 class="h5">Over time</h3>
+                        <canvas id="monthly-line" aria-label="Line chart of spending over the last six months"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
         
         <section class="card category-section mb-4" aria-labelledby="budget-heading">
             <div class="card-body">

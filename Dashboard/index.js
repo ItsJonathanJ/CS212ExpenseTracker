@@ -73,6 +73,158 @@ function startPage() {
         });
     }
 
+    const pieColors = {
+        food: "#198754",
+        transportation: "#0d6efd",
+        entertainment: "#ffc107",
+        utilities: "#0dcaf0",
+        other: "#6c757d"
+    };
+
+    function prepareCanvas(canvas) {
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
+        const scale = window.devicePixelRatio || 1;
+
+        canvas.width = width * scale;
+        canvas.height = height * scale;
+
+        const context = canvas.getContext("2d");
+        context.setTransform(scale, 0, 0, scale, 0, 0);
+        return { context, width, height };
+    }
+
+    function drawCategoryPie(categoryTotals) {
+        const canvas = document.querySelector("#category-pie");
+        const legend = document.querySelector("#category-legend");
+        const drawing = prepareCanvas(canvas);
+        const context = drawing.context;
+        const total = categoryTotals.reduce((sum, category) => {
+            return sum + category.amount;
+        }, 0);
+
+        context.clearRect(0, 0, drawing.width, drawing.height);
+        legend.replaceChildren();
+
+        if (total === 0) {
+            context.fillStyle = "#626b73";
+            context.textAlign = "center";
+            context.fillText("No expenses to display", drawing.width / 2, drawing.height / 2);
+            return;
+        }
+
+        const centerX = drawing.width / 2;
+        const centerY = drawing.height / 2;
+        const radius = Math.min(centerX, centerY) - 20;
+        let startAngle = -Math.PI / 2;
+
+        categoryTotals.forEach(category => {
+            if (category.amount <= 0) return;
+
+            const sliceAngle = (category.amount / total) * Math.PI * 2;
+            context.beginPath();
+            context.moveTo(centerX, centerY);
+            context.arc(centerX, centerY, radius, startAngle, startAngle + sliceAngle);
+            context.closePath();
+            context.fillStyle = pieColors[category.name];
+            context.fill();
+            startAngle += sliceAngle;
+
+            const item = document.createElement("div");
+            item.className = "legend-item";
+
+            const color = document.createElement("span");
+            color.className = "legend-color";
+            color.style.backgroundColor = pieColors[category.name];
+
+            const label = document.createElement("span");
+            label.textContent = `${capitalize(category.name)}: ${currency.format(category.amount)}`;
+
+            item.append(color, label);
+            legend.appendChild(item);
+        });
+    }
+
+    function drawMonthlyLine() {
+        const canvas = document.querySelector("#monthly-line");
+        const drawing = prepareCanvas(canvas);
+        const context = drawing.context;
+        const months = [];
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        for (let offset = 5; offset >= 0; offset--) {
+            const monthDate = new Date(today.getFullYear(), today.getMonth() - offset, 1);
+            const key = `${monthDate.getFullYear()}-${String(monthDate.getMonth() + 1).padStart(2, "0")}`;
+            const label = monthDate.toLocaleDateString("en-US", { month: "short" });
+            const amount = getExpensesUpToToday()
+                .filter(expense => expense.date.startsWith(key))
+                .reduce((sum, expense) => sum + expense.amount, 0);
+            months.push({ label, amount });
+        }
+
+        context.clearRect(0, 0, drawing.width, drawing.height);
+
+        if (months.every(month => month.amount === 0)) {
+            context.fillStyle = "#626b73";
+            context.textAlign = "center";
+            context.fillText("No expenses to display", drawing.width / 2, drawing.height / 2);
+            return;
+        }
+
+        const left = 45;
+        const right = 15;
+        const top = 20;
+        const bottom = 35;
+        const chartWidth = drawing.width - left - right;
+        const chartHeight = drawing.height - top - bottom;
+        const maxAmount = Math.max(...months.map(month => month.amount));
+
+        context.strokeStyle = "#e5e7eb";
+        context.fillStyle = "#626b73";
+        context.font = "12px Arial";
+        context.textAlign = "right";
+        context.textBaseline = "middle";
+
+        for (let step = 0; step <= 4; step++) {
+            const y = top + (chartHeight / 4) * step;
+            context.beginPath();
+            context.moveTo(left, y);
+            context.lineTo(drawing.width - right, y);
+            context.stroke();
+        }
+
+        context.strokeStyle = "#198754";
+        context.lineWidth = 3;
+        context.beginPath();
+
+        months.forEach((month, index) => {
+            const x = left + (chartWidth / (months.length - 1)) * index;
+            const y = top + chartHeight - (month.amount / maxAmount) * chartHeight;
+
+            if (index === 0) {
+                context.moveTo(x, y);
+            } else {
+                context.lineTo(x, y);
+            }
+        });
+        context.stroke();
+
+        months.forEach((month, index) => {
+            const x = left + (chartWidth / (months.length - 1)) * index;
+            const y = top + chartHeight - (month.amount / maxAmount) * chartHeight;
+            context.fillStyle = "#198754";
+            context.beginPath();
+            context.arc(x, y, 4, 0, Math.PI * 2);
+            context.fill();
+
+            context.fillStyle = "#626b73";
+            context.textAlign = "center";
+            context.textBaseline = "top";
+            context.fillText(month.label, x, drawing.height - bottom + 8);
+        });
+    }
+
     function showPeriodTotals() {
         const pastExpenses = getExpensesUpToToday();
 
@@ -128,6 +280,7 @@ function startPage() {
         document.querySelector("#category-period").textContent = periodText;
         document.querySelector("#category-total").textContent =
             currency.format(total);
+        drawCategoryPie(totals);
 
         categoryList.replaceChildren();
 
@@ -302,14 +455,20 @@ function startPage() {
         showPeriodTotals();
         showCategories(activeRange);
         showGroupedExpenses();
+        drawMonthlyLine();
     }
 
     window.addEventListener("storage", refreshDashboard);
     window.addEventListener("pageshow", refreshDashboard);
+    window.addEventListener("resize", function() {
+        showCategories(activeRange);
+        drawMonthlyLine();
+    });
 
     showPeriodTotals();
     showCategories("all");
     showGroupedExpenses();
+    drawMonthlyLine();
 }
 
 startPage();

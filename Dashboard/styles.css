@@ -96,6 +96,51 @@ body {
     background-color: #198754;
 }
 
+.chart-section,
+.chart-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+}
+
+.chart-card {
+    min-width: 0;
+    padding: 1rem;
+    background: #fff;
+}
+
+.chart-card canvas {
+    display: block;
+    width: 100%;
+    height: 220px;
+}
+
+.chart-legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: .35rem .75rem;
+    margin-top: .5rem;
+    font-size: .875rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+}
+
+.legend-color {
+    width: .75rem;
+    height: .75rem;
+    flex: 0 0 auto;
+    border-radius: 50%;
+}
+
 /* From main: grouped expense cards */
 .category-group {
     border: 1px solid #e5e7eb;
