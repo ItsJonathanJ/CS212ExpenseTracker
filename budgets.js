@@ -2,7 +2,7 @@
 // Spending limits and monthly math. It lives next to expense.js so that
 // both the Dashboard and the expense form page can use it.
 
-imprt { expenseManager } from "./expense.js";
+import { expenseManager } from "./expense.js";
 import { getCurrentUser } from "./auth.js";
 
 const EXPENSE_CATEGORIES = ["food", "transportation", "entertainment", "utilities", "other"];
